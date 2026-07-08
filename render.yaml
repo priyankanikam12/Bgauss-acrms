@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: bgauss-acrms
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    disk:
+      name: acrms-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      - key: JWT_SECRET
+        generateValue: true
+      - key: TZ_CRON
+        value: Asia/Kolkata
